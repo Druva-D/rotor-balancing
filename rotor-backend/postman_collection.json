@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "Rotor Plane Influence Analyzer API",
+    "description": "API for analyzing rotor plane influence coefficients from vibration data",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "orderPath",
+      "value": "Order/10009",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "10009",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Get API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Get API version and available endpoints"
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check if API is healthy"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Order Analysis",
+      "item": [
+        {
+          "name": "Analyze Order Directory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_path\": \"{{orderPath}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analyze/order",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analyze", "order"]
+            },
+            "description": "Analyze all files in an order directory and calculate influence coefficients"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/summary?base_path=Order",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "summary"],
+              "query": [
+                {
+                  "key": "base_path",
+                  "value": "Order"
+                }
+              ]
+            },
+            "description": "Get summary statistics for an order without full analysis"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "File Upload",
+      "item": [
+        {
+          "name": "Analyze Uploaded Files",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reference_file",
+                  "type": "file",
+                  "src": "Order/10009/Ref_Run.csv",
+                  "description": "Reference run CSV file"
+                },
+                {
+                  "key": "correction_files",
+                  "type": "file",
+                  "src": "Order/10009/Run_1.csv",
+                  "description": "First correction run"
+                },
+                {
+                  "key": "correction_files",
+                  "type": "file",
+                  "src": "Order/10009/Run_2.csv",
+                  "description": "Second correction run"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analyze/files",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analyze", "files"]
+            },
+            "description": "Upload CSV files and perform analysis"
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Influence Coefficients",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "reference_file",
+                  "type": "file",
+                  "src": "Order/10009/Ref_Run.csv",
+                  "description": "Reference run CSV"
+                },
+                {
+                  "key": "corrected_file",
+                  "type": "file",
+                  "src": "Order/10009/Run_1.csv",
+                  "description": "Corrected run CSV"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/calculate/influence-coefficients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "calculate", "influence-coefficients"]
+            },
+            "description": "Calculate influence coefficients between reference and corrected run"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
